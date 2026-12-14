@@ -2,7 +2,7 @@
   FiskHankel/Basic.lean
   Pure-Init Lean 4.36.0 formalization of core algebraic theorems for:
     "Sharp Stability Thresholds and Refutations for Fisk's Derivative
-     and Bivariate Hankel Determinant Conjectures"
+     and Bivariate Hankel Determinant Questions"
   Author: Lluis Eriksson
   Zero sorry, zero admit, zero native_decide, zero Classical.choice, zero external dependencies.
   Axioms <= {propext, Quot.sound}.

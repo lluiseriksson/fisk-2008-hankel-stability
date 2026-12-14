@@ -2,7 +2,7 @@
 """
 Zero-float exact-Q verification suite for:
   "Sharp Stability Thresholds and Refutations for Fisk's Derivative
-   and Bivariate Hankel Determinant Conjectures"
+   and Bivariate Hankel Determinant Questions"
 Author: Lluis Eriksson
 
 Strictly AST (0, 0, 0): zero float calls, zero float literals, zero
@@ -657,9 +657,50 @@ def check_6_positive_identities() -> None:
         d3_sym = mp_sub(mp_mul(c3, d2_sym), mp_mul(mp_mul(c1, c1), c4))
         check_all_monomials_positive(d2_sym, f"{label} Delta_2")
         check_all_monomials_positive(d3_sym, f"{label} Delta_3")
+        # Also assert exact monomial-symmetric basis expansions displayed in paper
+        def to_mbasis(poly_dict: dict[tuple[int, ...], Fraction]) -> dict[tuple[int, ...], Fraction]:
+            out: dict[tuple[int, ...], Fraction] = {}
+            for mon, coeff in poly_dict.items():
+                part = tuple(sorted((k for k in mon if k > 0), reverse=True))
+                if part in out:
+                    assert out[part] == coeff, f"{label} symmetry failure at {part}"
+                else:
+                    out[part] = coeff
+            return out
+
         if norm_flag:
             check_all_monomials_positive(c4, f"{label} c_4")
+            assert to_mbasis(c0) == {(): Fraction(35)}
+            assert to_mbasis(c1) == {(1,): Fraction(35)}
+            assert to_mbasis(c2) == {(2,): Fraction(21), (1, 1): Fraction(21)}
+            assert to_mbasis(c3) == {(3,): Fraction(7), (2, 1): Fraction(7), (1, 1, 1): Fraction(7)}
+            assert to_mbasis(c4) == {
+                (4,): Fraction(1), (3, 1): Fraction(1), (2, 2): Fraction(1),
+                (2, 1, 1): Fraction(1), (1, 1, 1, 1): Fraction(1),
+            }
+            assert to_mbasis(d2_sym) == {
+                (3,): Fraction(490), (2, 1): Fraction(1225), (1, 1, 1): Fraction(1960),
+            }
+            assert to_mbasis(d3_sym) == {
+                (6,): Fraction(245 * 9), (5, 1): Fraction(245 * 34), (4, 2): Fraction(245 * 64),
+                (4, 1, 1): Fraction(245 * 105), (3, 3): Fraction(245 * 78), (3, 2, 1): Fraction(245 * 170),
+                (3, 1, 1, 1): Fraction(245 * 278), (2, 2, 2): Fraction(245 * 221), (2, 2, 1, 1): Fraction(245 * 364),
+            }
         else:
+            assert to_mbasis(c0) == {(): Fraction(13824)}
+            assert to_mbasis(c1) == {(1,): Fraction(13824)}
+            assert to_mbasis(c2) == {(2,): Fraction(3456 * 3), (1, 1): Fraction(3456 * 2)}
+            assert to_mbasis(c3) == {(3,): Fraction(1728 * 3), (2, 1): Fraction(1728), (1, 1, 1): Fraction(1728 * 2)}
+            assert to_mbasis(d2_sym) == {
+                (3,): Fraction(23887872 * 3), (2, 1): Fraction(23887872 * 9), (1, 1, 1): Fraction(23887872 * 10),
+            }
+            assert to_mbasis(d3_sym) == {
+                (6,): Fraction(13759414272 * 9), (5, 1): Fraction(13759414272 * 54),
+                (4, 2): Fraction(13759414272 * 103), (4, 1, 1): Fraction(13759414272 * 110),
+                (3, 3): Fraction(13759414272 * 116), (3, 2, 1): Fraction(13759414272 * 188),
+                (3, 1, 1, 1): Fraction(13759414272 * 312), (2, 2, 2): Fraction(13759414272 * 138),
+                (2, 2, 1, 1): Fraction(13759414272 * 340),
+            }
             # Verify c4 / 144 == exact SOS + 8 m_(2,1,1) symbolically in Q[r1,r2,r3,r4]
             c4_div_sym = mp_scale(c4, Fraction(1, 144))
             r_sq = [mp_mul(rv, rv) for rv in rvars]

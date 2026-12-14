@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-50-digit mpmath high-precision root localization & residual verification for:
+60-digit mpmath high-precision numerical root corroboration for:
   "Sharp Stability Thresholds and Refutations for Fisk's Derivative
-   and Bivariate Hankel Determinant Conjectures"
+   and Bivariate Hankel Determinant Questions"
 Author: Lluis Eriksson
 """
 
