@@ -6,6 +6,7 @@
 Author: Lluis Eriksson
 """
 
+import inspect
 import pathlib
 import sys
 from fractions import Fraction
@@ -75,7 +76,10 @@ def poly_roots_50(desc_fracs: list[Fraction]) -> tuple[list[mp.mpc], mp.mpf]:
         / (mp.mpf(lc_sqf.numerator) / mp.mpf(lc_sqf.denominator))
         for c in sqf_desc
     ]
-    rts = mp.polyroots(monic_sqf, maxsteps=1000, extraprec=60)
+    if "asc" in inspect.signature(mp.polyroots).parameters:
+        rts = mp.polyroots(list(reversed(monic_sqf)), maxsteps=1000, extraprec=60, asc=True)
+    else:
+        rts = mp.polyroots(monic_sqf, maxsteps=1000, extraprec=60)
     # Verify residuals on BOTH sqf and original full polynomial!
     lc_full = desc_fracs[0]
     monic_full = [
