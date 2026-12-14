@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python verification dependencies
+        run: python -m pip install --upgrade pip pytest mpmath
+      - name: Run zero-float AST (0,0,0) exact-Q verification
+        run: python verify/verify_zero_float.py
+      - name: Run 50-digit mpmath root certification
+        run: python verify/hp_check.py
+      - name: Run adversarial pytest suite
+        run: pytest -W error -v
+
+  lean-formalization:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 library with -DwarningAsError=true
+        working-directory: lean
+        run: lake build
+      - name: Audit axioms and forbid sorry/admit/native_decide/Classical.choice
+        working-directory: lean
+        run: |
+          lake env lean -DwarningAsError=true AuditAxioms.lean | tee axioms.out
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          text = pathlib.Path("axioms.out").read_text(encoding="utf-8")
+          lines = [l.strip() for l in text.splitlines() if l.strip()]
+          assert len(lines) == 20, f"Expected 20 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for line in lines:
+              if "does not depend on any axioms" in line:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*)\]", line)
+              assert m is not None, f"Unexpected axiom output line: {line}"
+              axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              bad = axs - allowed
+              assert not bad, f"Disallowed axioms {bad} in: {line}"
+
+          basic_src = pathlib.Path("FiskHankel/Basic.lean").read_text(encoding="utf-8")
+          for tok in ("sorry", "admit", "native_decide", "axiom "):
+              if re.search(rf"\b{re.escape(tok.strip())}\b", basic_src):
+                  # Allow header comments only if outside code; double-check non-comment lines
+                  code_lines = [l for l in basic_src.splitlines() if not l.strip().startswith(("--", "/-", "*")) and "Zero sorry" not in l]
+                  assert not any(re.search(rf"\b{re.escape(tok.strip())}\b", l) for l in code_lines), f"Forbidden token {tok} in Basic.lean"
+
+          print("LEAN_AXIOM_AUDIT_OK: 20/20 theorems <= {propext, Quot.sound}")
+          PY

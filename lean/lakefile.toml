@@ -1,0 +1,7 @@
+name = "FiskHankel"
+version = "0.1.0"
+defaultTargets = ["FiskHankel"]
+
+[[lean_lib]]
+name = "FiskHankel"
+moreLeanArgs = ["-DwarningAsError=true"]
