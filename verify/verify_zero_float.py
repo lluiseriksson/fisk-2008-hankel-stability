@@ -198,17 +198,23 @@ def check_1_szego_exponential() -> None:
         ]
         assert Hd == expected, f"Szego-exp mismatch at d={d}"
 
-    # 1b. Verify exact closed-form Delta_4(m! e_m(u)) = -16 m^2(m-3)(m-2)(m-1)^2(2m-9) for m=4..12
-    for m in range(4, 13):
-        fact_m = factorial_int(m)
-        # Descending coeffs of m! e_m(u): c_j = m! / (m-j)!
-        desc = [Fraction(fact_m // factorial_int(m - j)) for j in range(m + 1)]
+    # 1b. Verify exact closed-form Delta_4(m! e_m(u)) = -16 m^2(m-3)(m-2)(m-1)^2(2m-9) for m=0..12
+    #     (13 points >= 11 independently determine the degree-<=10 polynomial identity in m)
+    def falling_fact(m_val: int, j_val: int) -> int:
+        res = 1
+        for t in range(j_val):
+            res *= (m_val - t)
+        return res
+
+    for m in range(0, 13):
+        # Descending coeffs of m! e_m(u): c_j = (m)_j
+        desc = [Fraction(falling_fact(m, j)) for j in range(8)]
         d4 = hurwitz_minor_desc(desc, 4)
         closed = Fraction(-16 * (m ** 2) * (m - 3) * (m - 2) * ((m - 1) ** 2) * (2 * m - 9))
         assert d4 == closed, f"Delta_4(e_m) mismatch at m={m}: {d4} vs {closed}"
         if m == 4:
             assert d4 == Fraction(4608) and d4 > 0
-        else:
+        elif m >= 5:
             assert d4 < 0, f"Expected Delta_4(e_{m}) < 0"
 
     # 1c. Verify explicit strictly-in-P_1^+ polynomials (Kx+1)^d(x+1) have Delta_4 < 0 for d=4,5,6
@@ -273,6 +279,16 @@ def check_3_truncated_binomial() -> None:
             assert d4 > 0
         else:
             assert d4 < 0
+
+    # 3b2. Verify complete exact Hurwitz minor sequences for strict stability of T_4 and T_5
+    t4_desc = list(reversed([Fraction(comb_int(9, k)) for k in range(6)]))
+    assert [hurwitz_minor_desc(t4_desc, k) for k in range(1, 6)] == [
+        Fraction(126), Fraction(6048), Fraction(90720), Fraction(435456), Fraction(435456)
+    ]
+    t5_desc = list(reversed([Fraction(comb_int(11, k)) for k in range(7)]))
+    assert [hurwitz_minor_desc(t5_desc, k) for k in range(1, 7)] == [
+        Fraction(462), Fraction(76230), Fraction(3186414), Fraction(37063026), Fraction(170724708), Fraction(170724708)
+    ]
 
     # 3c. Explicit strictly-in-P_1^+ witnesses (Kx+1)^d(x+1) at d = 6, 7
     for d, K in [(6, 100), (7, 50)]:

@@ -52,7 +52,7 @@ In 2008, Steve Fisk posed a series of open problems (Questions~8, 9, the remark 
 
 We resolve these questions across all three families, establishing exact stability thresholds and universal refutations:
 \begin{enumerate}[label=(\Alph*), leftmargin=2.2em]
-\item \textbf{Complete classification of Fisk Question~8.} $H_d(P_1^+) \subseteq \Hone$ holds if and only if $d = 1$. For $d = 1$ all roots lie strictly in $\RePart(x) < 0$. At minimal non-trivial degree $n = d + 1$, every cubic $H_2(f)$ and every quartic $H_3(f)$ is strictly Hurwitz, whereas for every $d \ge 4$ the exact reduction $H_d(x^d(x+1)) = (-1)^{\binom{d+1}{2}}(d!)^{d+1} E_{d+1}((d+1)x)$ to the truncated exponential $E_m(u) = \sum_{k=0}^m u^k/k!$ yields a closed-form fourth Hurwitz minor $\Delta_4 < 0$, refuting $H_d$ at the sharp minimal degree $n_{\min}(d) = d + 1$. Explicit strict $P_1^+$ witnesses refute $d = 3$ at sharp minimal degree $n_{\min}(3) = 5$ and $d = 2$ at degree $7$.
+\item \textbf{Complete classification of Fisk Question~8.} Restricting to non-degenerate polynomials $f \in P_1^+$ with $\deg f \ge d$, the inclusion $H_d(\{f \in P_1^+ : \deg f \ge d\}) \subseteq \Hone$ holds if and only if $d = 1$. For $d = 1$ all roots lie strictly in $\RePart(x) < 0$. At minimal non-trivial degree $n = d + 1$, every cubic $H_2(f)$ and every quartic $H_3(f)$ is strictly Hurwitz, whereas for every $d \ge 4$ the exact reduction $H_d(x^d(x+1)) = (-1)^{\binom{d+1}{2}}(d!)^{d+1} E_{d+1}((d+1)x)$ to the truncated exponential $E_m(u) = \sum_{k=0}^m u^k/k!$ yields a closed-form fourth Hurwitz minor $\Delta_4 < 0$, refuting $H_d$ at the sharp minimal degree $n_{\min}(d) = d + 1$. Explicit strict $P_1^+$ witnesses refute $d = 3$ at sharp minimal degree $n_{\min}(3) = 5$ and $d = 2$ at degree $7$.
 \item \textbf{Helton-Vinnikov equivalence, minimal-degree stability, and universal $d \ge 3$ refutation of bivariate Fisk Questions~9 and~10.} Via the Helton-Vinnikov determinantal representation and the dual Jacobi-Trudi identity, $G_{s,d}(f) \in \Hone$ holds for all degree-$n$ polynomials $f \in P_2^+$ (with $G_{s,d}(f) \not\equiv 0$) if and only if the rectangular Schur polynomial $s_{(d+1)^{s+d}}$ has no zeros in $\Qfour^n$. Using Gauss-Lucas reduction we prove $G_{s,1}(f) \in \Hone$ for all $s \ge 0$ and all $n \ge s + 2$. At minimal degree $n = d + s + 1$, $G_{s,d}$ reduces to the complete homogeneous symmetric polynomial $h_{d+1}$ on $\Qone^n$. We prove via an exact positive-monomial identity that $h_3$ never vanishes on $\Qone^n$, establishing $G_{s,2}(f) \in \Hone$ for all $s \ge 0$ and all degree-$(s+3)$ polynomials in $P_2^+$. Conversely, a two-variable cyclotomic lemma shows that $h_{d+1}$ vanishes on $\Qone^2$ if and only if $d \ge 3$ ($2\pi/(d+2) < \pi/2$), yielding for every $d \ge 3$ and $s \ge 0$ an explicit minimal-degree family in $P_2^+$ with roots strictly in $\RePart(x) > 0$ (which immediately also refutes Fisk Question~10 at size $4 \times 4$).
 \item \textbf{Universal $d \ge 4$ refutation and sharp separation for Fisk Question~9 Remark.} For $\widetilde{H}_d$, strict Hurwitz stability holds for $d = 1$ (all $n \ge 2$) and at minimal degree for $d = 2$ ($n = 3$) and $d = 3$ ($n = 4$), exhibiting a sharp bivariate-versus-univariate separation at $(d, n) = (3, 4)$. For every $d \ge 6$, the exact truncated-binomial identity $\widetilde{H}_d(x^d(x+1)) = (-1)^{\binom{d+1}{2}} \sum_{k=0}^{d+1}\binom{2d+1}{k} x^k$ yields a closed-form fourth Hurwitz minor $\Delta_4 < 0$, refuting $\widetilde{H}_d$ at sharp minimal degree $\widetilde{n}_{\min}(d) = d + 1$. Explicit strict $P_1^+$ witnesses refute $d = 5$ at degree $7$ and $d = 4$ at degree $9$.
 \end{enumerate}
@@ -69,7 +69,7 @@ Let $\Hp = \{z \in \C : \ImPart(z) > 0\}$ denote the open upper half-plane, and 
 \end{itemize}
 In one variable, $P_1^+$ consists of real polynomials of positive leading coefficient all of whose roots are real and strictly negative. In two variables, there are two possible readings of ``all positive coefficients'' for a polynomial $f(x, y) \in U_2$ of total degree $n$: the \emph{strict reading} (every monomial $x^a y^b$ with $a + b \le n$ has a strictly positive coefficient, matching Fisk's examples in~\cite{Fisk2008}) and the \emph{weak reading} (every nonzero monomial of $f$ has a positive coefficient). We adopt the strict reading as our definition of $P_2^+$, and we also record explicitly the non-vanishing hypothesis $G_{s,d}(f) \not\equiv 0$ so that every result remains valid verbatim under the weak reading as well.
 
-Hankel determinants of derivatives of polynomials with real negative roots have a rich history going back to Laguerre's inequality $H_1(f) = f f'' - (f')^2 \le 0$ on $\R$, Karlin's study of total positivity~\cite{Karlin1968}, and higher-order Tur\'an and Laguerre inequalities for the Laguerre-P\'olya class developed by Craven and Csordas~\cite{CravenCsordas1989}. In his 2008 problem list~\cite{Fisk2008}, Fisk asked whether the corresponding Hankel determinants actually lie in the Hurwitz-stable class $\Hone$. We quote Questions~8, 9, the remark following Question~9, and Question~10 verbatim from~\cite{Fisk2008} (retaining Fisk's index $i$ in the quotations before switching to $s \ge 0$ in our proofs so that $s$ never clashes with the imaginary unit $\iu$):
+Hankel determinants of derivatives of polynomials with real negative roots have a rich history going back to Laguerre's inequality $H_1(f) = f f'' - (f')^2 \le 0$ on $\R$, Karlin's study of total positivity~\cite{Karlin1968}, and higher-order Tur\'an and Laguerre inequalities for the Laguerre-P\'olya class developed by Craven and Csordas~\cite{CravenCsordas1989}. In his 2008 problem list~\cite{Fisk2008}, Fisk asked whether the corresponding Hankel determinants actually lie in the Hurwitz-stable class $\Hone$. We quote Questions~8, 9, the remark following Question~9, and Question~10 from~\cite{Fisk2008}, rendering Fisk's displayed matrices in compact index notation (and retaining his index $i$ in the quotations before switching to $s \ge 0$ in our proofs so that $s$ never clashes with the imaginary unit $\iu$):
 
 \begin{quote}
 \textbf{Question 8 (\cite{Fisk2008}).} \emph{Suppose that $f \in P_1^+$. Show that the determinant of the matrix below is stable. We know that it is positive for positive $x$.}
@@ -93,9 +93,9 @@ F(x) = \det\bigl(f_{i+p+q}(x)\bigr)_{0 \le p, q \le d}.
 \]
 \end{quote}
 \begin{quote}
-\textbf{Question 10 (\cite{Fisk2008}).} \emph{Suppose $f \in P_2^+$, and write $f = \sum f_i(x) y^i$. Form the infinite Toeplitz matrix $M(x) = (f_{q-p}(x))_{p, q \ge 0}$ (with $f_k \equiv 0$ for $k < 0$). Show that the resulting matrix is totally stable. That is, every minor is a stable polynomial.}
+\textbf{Question 10 (\cite{Fisk2008}).} \emph{Suppose $f \in P_2^+$, and write $f = \sum f_i(x) y^i$. Form the infinite upper-triangular Toeplitz matrix with first row $(f_0, f_1, f_2, \dots)$. Show that the resulting matrix is totally stable. That is, every minor is a stable polynomial.}
 \end{quote}
-As Fisk notes immediately after Question~10, every determinant in Question~9 is a $(d+1) \times (d+1)$ minor of $M(x)$ (with row indices $0, 1, \dots, d$ and column indices $i+d, i+d+1, \dots, i+2d$, up to column reversal), so a negative answer to Question~9 immediately refutes Question~10 as well.
+As Fisk notes immediately after Question~10, every determinant in Question~9 is (up to row reversal) a $(d+1) \times (d+1)$ minor of the infinite Toeplitz matrix $M(x) = (f_{q-p}(x))_{p, q \ge 0}$ (with $f_k \equiv 0$ for $k < 0$), namely rows $0, 1, \dots, d$ and columns $i+d, i+d+1, \dots, i+2d$, so a negative answer to Question~9 immediately refutes Question~10 as well.
 
 \subsection{Notation and Degree Thresholds}
 
@@ -105,14 +105,14 @@ H_d(f)(x) &:= \det\bigl(f^{(p+q)}(x)\bigr)_{0 \le p, q \le d} \qquad (f \in P_1^
 G_{s,d}(f)(x) &:= \det\bigl(f_{s+p+q}(x)\bigr)_{0 \le p, q \le d} \qquad (f \in P_2^+,\, s \ge 0,\, d \ge 1), \label{eq:Gsd}\\
 \widetilde{H}_d(f)(x) &:= G_{0,d}\bigl(f(x+y)\bigr) = \det\!\left(\frac{f^{(p+q)}(x)}{(p+q)!}\right)_{0 \le p, q \le d} \qquad (f \in P_1^+,\, d \ge 1). \label{eq:Htd}
 \end{align}
-We reserve $e_k$ for elementary symmetric polynomials, $h_k$ for complete homogeneous symmetric polynomials, $m_\lambda$ for monomial symmetric polynomials, $E_m(u) := \sum_{k=0}^m u^k/k!$ for the $m$-th exponential section, $T_d(x) := \sum_{k=0}^{d+1}\binom{2d+1}{k} x^k$ for the truncated binomial polynomial, and $A, B, C$ exclusively for symmetric matrices in determinantal representations.
+We reserve $e_k$ for elementary symmetric polynomials, $h_k$ for complete homogeneous symmetric polynomials, $m_\lambda$ for monomial symmetric polynomials, $E_m(u) := \sum_{k=0}^m u^k/k!$ for the $m$-th exponential section, $T_d(x) := \sum_{k=0}^{d+1}\binom{2d+1}{k} x^k$ for the truncated binomial polynomial, $A, B, C$ exclusively for symmetric matrices in determinantal representations, and $\Qone := \{\RePart > 0,\, \ImPart > 0\}$, $\Qthree := \{\RePart < 0,\, \ImPart < 0\}$, $\Qfour := \{\RePart > 0,\, \ImPart < 0\}$ for the open first, third, and fourth quadrants of $\C$. For $d \ge 1$, we write $P_{1,\ge d}^+ := \{f \in P_1^+ : \deg f \ge d\}$ so that the trivially vanishing regime $\deg f < d$ (where $H_d(f) \equiv \widetilde{H}_d(f) \equiv 0$) is excluded.
 
 If $\deg f = n$, then $H_d(f)$ and $\widetilde{H}_d(f)$ vanish identically when $n < d$, are non-zero constants when $n = d$, and have generic degree $(d+1)(n-d)$ when $n \ge d+1$. Likewise, for $f \in P_2^+$ of total degree $n$, $G_{s,d}(f)$ vanishes when $n < d + s$, is a constant when $n = d + s$, and has generic degree $(d+1)(n - d - s)$ when $n \ge d + s + 1$. Thus the \emph{minimal non-trivial degree} is $n = d + 1$ for $H_d$ and $\widetilde{H}_d$, and $n = d + s + 1$ for $G_{s,d}$.
 
 \subsection{Main Theorems}
 
 \begin{theorem}[Complete classification of Fisk Question~8]\label{thm:Q8}
-Let $d \ge 1$ be an integer. The inclusion $H_d(P_1^+) \subseteq \Hone$ holds if and only if $d = 1$. More precisely:
+Let $d \ge 1$ be an integer. The inclusion $H_d(P_{1,\ge d}^+) \subseteq \Hone$ holds if and only if $d = 1$. More precisely:
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
 \item For $d = 1$ and every $f \in P_1^+$ of degree $n \ge 2$, every root of $H_1(f)$ lies strictly in the open left half-plane $\{\RePart(x) < 0\}$.
 \item At minimal non-trivial degree $n = d + 1$, every cubic $H_2(f)$ ($d = 2, n = 3$) and every quartic $H_3(f)$ ($d = 3, n = 4$) with $f \in P_1^+$ is strictly Hurwitz ($\RePart(x) < 0$).
@@ -130,9 +130,9 @@ Consequently, for every $d \ge 4$ and all sufficiently small $\varepsilon > 0$, 
 \end{theorem}
 
 \begin{theorem}[Bivariate Fisk Question~9: Schur equivalence, positive thresholds, and universal $d \ge 3$ refutation]\label{thm:Q9-biv}
-Let $s \ge 0$ and $d \ge 1$ be integers, and define the open first and fourth quadrants $\Qone := \{z \in \C : \RePart(z) > 0,\, \ImPart(z) > 0\}$ and $\Qfour := \{z \in \C : \RePart(z) > 0,\, \ImPart(z) < 0\}$.
+Let $s \ge 0$ and $d \ge 1$ be integers.
 \begin{enumerate}[label=(\roman*), leftmargin=2.2em]
-\item \textbf{Master Schur equivalence.} For every integer $n \ge d + s + 1$, the implication $G_{s,d}(f) \in \Hone$ holds for all $f \in P_2^+$ of total degree $n$ with $G_{s,d}(f) \not\equiv 0$ (which holds automatically under the strict definition of $P_2^+$) if and only if the rectangular Schur polynomial $s_{(d+1)^{s+d}}(u_1, \dots, u_n)$ has no zeros in $\Qfour^n$.
+\item \textbf{Master Schur equivalence.} For every integer $n \ge d + s + 1$, the statement $G_{s,d}(f) \in \Hone$ holds for all $f \in P_2^+$ of total degree $n$ with $G_{s,d}(f) \not\equiv 0$ (which holds automatically under the strict definition of $P_2^+$) if and only if the rectangular Schur polynomial $s_{(d+1)^{s+d}}(u_1, \dots, u_n)$ has no zeros in $\Qfour^n$.
 \item \textbf{Affirmative $d = 1$ (all $s \ge 0$, all degrees).} For every $s \ge 0$ and every $f \in P_2^+$ of total degree $n \ge s + 2$ (with $G_{s,1}(f) \not\equiv 0$), $G_{s,1}(f) \in \Hone$.
 \item \textbf{Minimal-degree $h_{d+1}$ reduction and affirmative $d = 2$ (all $s \ge 0$).} For every $f \in P_2^+$ of minimal degree $n = d + s + 1$ with symmetric determinantal representation $f(x,y) = \det(xA + yB + C)$ ($A, B \succeq 0$, $A+B \succ 0$, $C \succ 0$, $\det B > 0$),
 \begin{equation}\label{eq:biv-minimal-h}
@@ -152,7 +152,7 @@ satisfies $G_{s,d}(f_{d,s,M}) \notin \Hone$, with a root converging as $M \to \i
 \begin{equation}\label{eq:cyclotomic-re}
 \RePart(x_\star) = \frac{1010\cos\bigl(\frac{2\pi}{d+2}\bigr) - 200}{\bigl|1 - 10 e^{2\pi \iu/(d+2)}\bigr|^2} > \frac{103}{121} > 0.
 \end{equation}
-Thus $n_{\min}(s,d) = d + s + 1$ is sharp for every $d \ge 3$ and $s \ge 0$. In particular, at $(s, d) = (0, 3)$ and $M = 100$, $G_{0,3}(f_{3,0,100})$ is an explicit quartic with $\Delta_3 < 0$.
+Thus $n_{\min}(s,d) = d + s + 1$ is sharp for every $d \ge 3$ and $s \ge 0$, and by Lemma~\ref{lem:deg-ext}(b) refutations persist for every higher total degree $n \ge d + s + 1$. In particular, at $(s, d) = (0, 3)$ and $M = 100$, $G_{0,3}(f_{3,0,100})$ is an explicit quartic with $\Delta_3 < 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -174,7 +174,7 @@ whose fourth leading principal Hurwitz minor satisfies, for all $d \ge 4$, with 
 = -\frac{128\, d^2 (d-2)(d-1)(d+1)(2d+3)\bigl(d^3 + 3d^2 - 31d - 96\bigr)}{(d+2)^3 (d+3)^3 (d+4)^2 (d+5)^2 (d+6)(d+7)}.
 \end{equation}
 Since $d^3 + 3d^2 - 31d - 96 = (d-6)(d^2 + 9d + 23) + 42 \ge 42 > 0$ for all $d \ge 6$ (whereas $\Delta_4(T_5) > 0$), we have $\Delta_4(T_d) < 0$ for every $d \ge 6$. Hence for every $d \ge 6$ and all sufficiently small $\varepsilon > 0$, $\widetilde{H}_d((x+\varepsilon)^d(x+1)) \notin \Hone$, establishing the sharp minimal refutation degree $\widetilde{n}_{\min}(d) = d + 1$.
-\item For $d = 5$, $f(x) = (50x+1)^5(x+1)^2 \in P_1^+$ (degree $7$) has $\Delta_{11}(-\widetilde{H}_5(f)) < 0$. For $d = 4$, $f(x) = (400x+1)^4(x+1)^5 \in P_1^+$ (degree $9$) has $\Delta_{24}(\widetilde{H}_4(f)) < 0$. Thus $\widetilde{H}_d(P_1^+) \not\subseteq \Hone$ for every $d \ge 4$, and refutations persist for all $n \ge 7$ ($d = 5$) and $n \ge 9$ ($d = 4$) by Lemma~\ref{lem:deg-ext}.
+\item For $d = 5$, $f(x) = (50x+1)^5(x+1)^2 \in P_1^+$ (degree $7$) has $\Delta_{11}(-\widetilde{H}_5(f)) < 0$. For $d = 4$, $f(x) = (400x+1)^4(x+1)^5 \in P_1^+$ (degree $9$) has $\Delta_{24}(\widetilde{H}_4(f)) < 0$. Thus $\widetilde{H}_d(P_{1,\ge d}^+) \not\subseteq \Hone$ for every $d \ge 4$, and refutations persist for all $n \ge 7$ ($d = 5$) and $n \ge 9$ ($d = 4$) by Lemma~\ref{lem:deg-ext}(a).
 \end{enumerate}
 \end{theorem}
 
@@ -249,11 +249,11 @@ For part~(b), let $z_0$ be a root of $G_{s,d}(f)$ with $\RePart(z_0) > 0$ and pi
 \subsection{Determinantal Representation of \texorpdfstring{$P_2^+$}{P2+}}
 
 \begin{lemma}[Positive-definite Helton-Vinnikov representation for $P_2^+$]\label{lem:hv}
-Let $f \in P_2^+$ have total degree $n \ge 1$ (under either the strict or the weak positive-coefficient reading). Then there exist real symmetric $n \times n$ matrices $A, B, C$ with $A \succeq 0$, $B \succeq 0$, $A + B \succ 0$, and $C \succ 0$ such that
+Let $f \in P_2^+$ have total degree $n \ge 1$ (under either the strict or the weak positive-coefficient reading). Then there exist real symmetric $n \times n$ matrices $A, B, C$ with $A \succeq 0$, $B \succeq 0$, $A + B \succ 0$, and $C \succeq 0$ such that
 \begin{equation}\label{eq:hv-rep}
 f(x, y) = \det(x A + y B + C).
 \end{equation}
-Under the strict reading of $P_2^+$, we additionally have $\det B > 0$ (hence $B \succ 0$) and $\det A > 0$ (hence $A \succ 0$).
+Moreover, $C \succ 0$ if and only if $f(0, 0) > 0$. Under the strict reading of $P_2^+$, we have $A \succ 0$, $B \succ 0$, and $C \succ 0$.
 \end{lemma}
 \begin{proof}
 Let $F(x, y, z) := z^n f(x/z, y/z)$ be the homogenization of $f$ of degree $n$. By the correspondence between real-stable polynomials and G\aa rding hyperbolic polynomials~\cite[Proposition~5.1]{BorceaBranden2008}, $f \in U_2$ holds if and only if $F$ is hyperbolic with respect to every direction $e_\theta := (1-\theta, \theta, 0)$ with $\theta \in (0, 1)$. In particular, $F$ is hyperbolic of degree $n$ with respect to $e_{1/2} = (\tfrac{1}{2}, \tfrac{1}{2}, 0)$, hence with respect to $e = (1, 1, 0)$.
@@ -262,11 +262,11 @@ By the Helton-Vinnikov theorem~\cite{HeltonVinnikov2007} in the Lax-conjecture f
 
 For every $\theta \in (0, 1)$, $F(1-\theta, \theta, 0) = \det\bigl((1-\theta)A + \theta B\bigr) > 0$ because all nonzero degree-$n$ terms of $f$ have positive coefficients. Since $(1-\theta)A + \theta B$ is positive definite at $\theta = 1/2$ and nonsingular throughout $(0, 1)$, continuity of eigenvalues implies $(1-\theta)A + \theta B \succ 0$ for all $\theta \in (0, 1)$. Letting $\theta \to 0^+$ and $\theta \to 1^-$ yields $A \succeq 0$ and $B \succeq 0$.
 
-Next, consider the univariate diagonal restriction $g(t) := f(t, t) = \det\bigl(t(A+B) + C\bigr)$. Since $f \in U_2$, $g \in U_1$ is real-rooted; since $f$ has positive coefficients and $f(0, 0) > 0$ (under the strict reading; if $f(0,0) = 0$ under the weak reading then $C \succeq 0$ by the same limit from $f(t+\delta, t+\delta)$), every root of $g$ is real and strictly negative. Writing
+Next, consider the univariate diagonal restriction $g(t) := f(t, t) = \det\bigl(t(A+B) + C\bigr)$. Since $f \in U_2$, $g \in U_1$ is real-rooted with nonnegative coefficients, so all roots of $g$ lie in $(-\infty, 0]$ (and strictly in $(-\infty, 0)$ if and only if $f(0,0) = g(0) > 0$). Writing
 \[
 g(t) = \det(A+B)\, \det\!\Bigl(t I_n + (A+B)^{-1/2} C (A+B)^{-1/2}\Bigr),
 \]
-every eigenvalue of $(A+B)^{-1/2} C (A+B)^{-1/2}$ is strictly positive, so $C \succ 0$. Finally, under the strict reading, the coefficients of $y^n$ and $x^n$ in $f$ are $\det B > 0$ and $\det A > 0$, forcing $B \succ 0$ and $A \succ 0$.
+every eigenvalue of $(A+B)^{-1/2} C (A+B)^{-1/2}$ is nonnegative (and strictly positive if and only if $f(0,0) > 0$). Therefore $C \succeq 0$, with $C \succ 0 \iff f(0,0) > 0$. Finally, under the strict reading, $f(0,0) > 0$ and the coefficients of $y^n$ and $x^n$ in $f$ are $\det B > 0$ and $\det A > 0$, forcing $A, B, C \succ 0$.
 \end{proof}
 
 \subsection{Lower-Hessenberg Toeplitz Inversion}
@@ -307,14 +307,14 @@ Summing over $k = 1, \dots, n$ shows $\ImPart\bigl(\sum_{k=1}^n (x+r_k)^{-2}\big
 \subsection{Minimal-Degree Stability at \texorpdfstring{$d = 2$}{d = 2} (Cubic) and \texorpdfstring{$d = 3$}{d = 3} (Quartic)}
 
 \begin{proposition}[Minimal-degree stability of $H_2$ and $H_3$]\label{prop:min-H2-H3}
-Let $f(x) = \prod_{k=1}^n (x + r_k) \in P_1^+$ with $r_1, \dots, r_n > 0$.
+Let $f(x) = \alpha \prod_{k=1}^n (x + r_k) \in P_1^+$ with $\alpha > 0$ and $r_1, \dots, r_n > 0$.
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
 \item If $n = 3$, then $-H_2(f)(x)$ is a cubic with strictly positive coefficients and strictly positive Hurwitz minor $\Delta_2 > 0$; hence $H_2(f)$ is strictly Hurwitz.
 \item If $n = 4$, then $H_3(f)(x)$ is a quartic with strictly positive coefficients and strictly positive Hurwitz minors $\Delta_2 > 0$ and $\Delta_3 > 0$; hence $H_3(f)$ is strictly Hurwitz.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-For part~(a), let $e_1, e_2, e_3$ be the elementary symmetric polynomials in $r_1, r_2, r_3 > 0$. Direct expansion of $-H_2(f)(x) = c_0 x^3 + c_1 x^2 + c_2 x + c_3$ gives
+Since $H_d(\alpha f) = \alpha^{d+1} H_d(f)$ with $\alpha^{d+1} > 0$, we may assume $\alpha = 1$ without loss of generality. For part~(a), let $e_1, e_2, e_3$ be the elementary symmetric polynomials in $r_1, r_2, r_3 > 0$. Direct expansion of $-H_2(f)(x) = c_0 x^3 + c_1 x^2 + c_2 x + c_3$ gives
 \begin{align*}
 c_0 &= 36, \qquad c_1 = 36 e_1, \qquad c_2 = 12(2 e_1^2 - 3 e_2) = 12\bigl(2 m_{(2)} + m_{(1,1)}\bigr), \\
 c_3 &= 4(2 e_1^3 - 6 e_1 e_2 + 9 e_3) = 4\bigl(2 m_{(3)} + 3 m_{(1,1,1)}\bigr),
@@ -374,7 +374,7 @@ D_{d+1} = \sum_{k=0}^{d+1} \frac{x^k}{k!\, (d+1)^{d+1-k}} = \frac{E_{d+1}((d+1)x
 \]
 Multiplying by $(-1)^{\binom{d+1}{2}} ((d+1)!)^{d+1}$ establishes~\eqref{eq:szego-master} since $(d+1)!/(d+1) = d!$.
 
-Now set $m := d + 1$ and write $P_m(u) := m!\, E_m(u) = \sum_{j=0}^m c_j u^{m-j}$, where $c_j = m!/(m-j)! = m(m-1)\cdots(m-j+1)$. Expanding the $4 \times 4$ Hurwitz minor $\Delta_4(P_m)$ in the indeterminate $m$ (formalized over $\Z$ in Lean~4, Theorem \texttt{szego\_exp\_delta4\_identity}) yields~\eqref{eq:szego-delta4}:
+Now set $m := d + 1$ and write $P_m(u) := m!\, E_m(u) = \sum_{j=0}^m c_j u^{m-j}$, where $c_j = m!/(m-j)! = m(m-1)\cdots(m-j+1)$. Expanding the $4 \times 4$ Hurwitz minor $\Delta_4(P_m)$ in the indeterminate $m$ (formalized over $\Z[m]$ in Lean~4, Theorem \texttt{szego\_exp\_delta4\_identity}; note also that each product in $\Delta_4$ has total index $\sum_{q=1}^4 2q - \sum_{p=1}^4 p = 10$, so $\Delta_4(P_m)$ has degree at most $10$ in $m$ and is independently determined by exact evaluation at the $13$ integers $m = 0, \dots, 12$ in Check~1 of \texttt{verify\_zero\_float.py}) yields~\eqref{eq:szego-delta4}:
 \[
 \Delta_4(P_m) = \det\begin{pmatrix}
 c_1 & c_3 & c_5 & c_7 \\
@@ -390,7 +390,7 @@ Finally, for $\varepsilon > 0$ consider $f_\varepsilon(x) = (x + \varepsilon)^d 
 \end{proof}
 
 \begin{remark}[Classical context for exponential sections]
-The root distribution of the exponential sections $E_m(u)$ is classical: Szeg\H{o}~\cite{Szego1924} proved that the scaled zeros $z/m$ accumulate on the Szeg\H{o} curve $|z e^{1-z}| = 1$, $|z| \le 1$, which enters the open right half-plane, and the Hurwitz instability of $E_m(u)$ for every $m \ge 5$ (versus stability for $m \le 4$) is well known (see e.g.\ Saff and Varga~\cite{SaffVarga1976}). The contribution of Theorem~\ref{thm:Q8}(iii) is the exact reduction~\eqref{eq:szego-master} connecting Fisk's derivative Hankel determinant $H_d(x^d(x+1))$ directly to $E_{d+1}((d+1)x)$, together with the elementary closed-form Hurwitz minor~\eqref{eq:szego-delta4} that certifies instability uniformly for all $d \ge 4$ without asymptotic estimates. Explicit strict $P_1^+$ witnesses with exact $\Delta_4 < 0$ include $(100x+1)^4(x+1)$ ($d = 4$), $(50x+1)^5(x+1)$ ($d = 5$), and $(50x+1)^6(x+1)$ ($d = 6$); see Table~\ref{tab:hp}.
+The root distribution of the exponential sections $E_m(u)$ is classical: Szeg\H{o}~\cite{Szego1924} proved that the scaled zeros $z/m$ accumulate on the Szeg\H{o} curve $|z e^{1-z}| = 1$, $|z| \le 1$, which enters the open right half-plane, and the fact that $E_m(u)$ is Hurwitz-stable if and only if $m \le 4$ is classical in the stability theory of explicit Runge-Kutta methods (see e.g.\ Hairer and Wanner~\cite[Section~IV.2]{HairerWanner1996}). The contribution of Theorem~\ref{thm:Q8}(iii) is the exact reduction~\eqref{eq:szego-master} connecting Fisk's derivative Hankel determinant $H_d(x^d(x+1))$ directly to $E_{d+1}((d+1)x)$, together with the elementary closed-form Hurwitz minor~\eqref{eq:szego-delta4} that certifies instability uniformly for all $d \ge 4$ without asymptotic estimates. Explicit strict $P_1^+$ witnesses with exact $\Delta_4 < 0$ include $(100x+1)^4(x+1)$ ($d = 4$), $(50x+1)^5(x+1)$ ($d = 5$), and $(50x+1)^6(x+1)$ ($d = 6$); see Table~\ref{tab:hp}.
 \end{remark}
 
 \subsection{Explicit Refutations at \texorpdfstring{$d = 3$}{d = 3} and \texorpdfstring{$d = 2$}{d = 2}}
@@ -445,7 +445,7 @@ so $f(x_0, y) = f_0(x_0) \prod_{k=1}^n (1 + u_k y)$. Applying the purely algebra
 \begin{proof}[Proof of Theorem~\ref{thm:Q9-biv}(ii)]
 By Theorem~\ref{thm:Q9-biv}(i), it suffices to show that for every $s \ge 0$ and $n \ge s + 2$, $s_{(2)^{s+1}}(u) = e_{s+1}(u)^2 - e_s(u) e_{s+2}(u)$ never vanishes on $\Qfour^n$.
 
-Let $u = (u_1, \dots, u_n) \in \Qfour^n$ and form $P(y) := \prod_{k=1}^n (1 + u_k y) = \sum_{k=0}^n e_k(u) y^k$. The roots of $P(y)$ are $y_k = -1/u_k \in \Qthree := \{z \in \C : \RePart(z) < 0,\, \ImPart(z) < 0\}$, which is open and convex. By the Gauss-Lucas theorem~\cite{Marden1966}, all $m := n - s \ge 2$ roots $\zeta_1, \dots, \zeta_m$ of the $s$-th derivative $P^{(s)}(y)$ lie strictly inside $\Qthree$; in particular $0 \notin \Qthree$, so $P^{(s)}(0) = s!\, e_s(u) \ne 0$ directly (without invoking the necessity construction). Setting $w_j := -1/\zeta_j \in \Qfour$ ($1 \le j \le m$), we have
+Let $u = (u_1, \dots, u_n) \in \Qfour^n$ and form $P(y) := \prod_{k=1}^n (1 + u_k y) = \sum_{k=0}^n e_k(u) y^k$. The roots of $P(y)$ are $y_k = -1/u_k \in \Qthree$, which is open and convex. By the Gauss-Lucas theorem~\cite{Marden1966}, all $m := n - s \ge 2$ roots $\zeta_1, \dots, \zeta_m$ of the $s$-th derivative $P^{(s)}(y)$ lie strictly inside $\Qthree$; in particular $0 \notin \Qthree$, so $P^{(s)}(0) = s!\, e_s(u) \ne 0$ directly (without invoking the necessity construction). Setting $w_j := -1/\zeta_j \in \Qfour$ ($1 \le j \le m$), we have
 \[
 P^{(s)}(y) = s!\, e_s(u) + (s+1)!\, e_{s+1}(u) y + \frac{(s+2)!}{2}\, e_{s+2}(u) y^2 + \dots
 = s!\, e_s(u) \prod_{j=1}^m (1 + w_j y).
@@ -533,7 +533,7 @@ Because $d \ge 3$, we have $0 < \frac{2\pi}{d+2} \le \frac{2\pi}{5}$, so
 \[
 \RePart(x_\star) > \frac{1010 \cdot \frac{3}{10} - 200}{121} = \frac{103}{121} > 0,
 \]
-which proves~\eqref{eq:cyclotomic-re}. Choose $\rho > 0$ small enough that $\overline{D}(x_\star, \rho) \subset \{\RePart(z) > 0\}$ contains no other root of $Q_\infty$. By Hurwitz's theorem, $Q_M$ has a unique simple root inside $D(x_\star, \rho) \subset \{\RePart(z) > 0\}$ for all sufficiently large $M > 0$, refuting $G_{s,d}(f_{d,s,M}) \in \Hone$.
+which proves~\eqref{eq:cyclotomic-re}. Choose $\rho > 0$ small enough that $\overline{D}(x_\star, \rho) \subset \{\RePart(z) > 0\}$ contains no other root of $Q_\infty$. By Hurwitz's theorem, $Q_M$ has a unique simple root inside $D(x_\star, \rho) \subset \{\RePart(z) > 0\}$ for all sufficiently large $M > 0$, refuting $G_{s,d}(f_{d,s,M}) \in \Hone$. Since $f_{d,s,M}$ lies strictly in $P_2^+$, Theorem~\ref{thm:Q9-biv}(i) guarantees $G_{s,d}(f_{d,s,M}) \not\equiv 0$, so Lemma~\ref{lem:deg-ext}(b) extends the refutation to every higher total degree $n \ge d + s + 1$ for every $d \ge 3$ and $s \ge 0$.
 
 For an explicit quartic witness at $(s, d) = (0, 3)$ and $M = 100$, exact rational computation of $G_{0,3}\bigl((x+10y+100)(x+y+1)(x+100y+1)^2\bigr)$ gives
 \[
@@ -558,12 +558,12 @@ For $d = 1$ and $f(x) = \alpha \prod_{k=1}^n (x + r_k) \in P_1^+$ ($n \ge 2$), $
 \]
 For $x = a + \iu b$ with $a \ge 0$ and $b > 0$, every $(x+r_k)^{-1} \in \Qfour$, so $\sum (x+r_k)^{-1} \in \Qfour$, whence both $\sum (x+r_k)^{-2}$ and $(\sum (x+r_k)^{-1})^2$ have strictly negative imaginary part. Thus $\ImPart(\widetilde{H}_1(f)(x)/f(x)^2) > 0$, while on $[0, \infty)$ the ratio is strictly negative; hence $\widetilde{H}_1(f)$ is strictly Hurwitz.
 
-For $d = 2$ and $n = 3$, let $f(x) = \prod_{k=1}^3 (x + r_k)$ with $r_1, r_2, r_3 > 0$. Applying~\eqref{eq:biv-minimal-h} to $f(x+y) = \det\bigl(x I_3 + y I_3 + \operatorname{diag}(r_1, r_2, r_3)\bigr)$ gives $\widetilde{H}_2(f)(x) = -h_3(x + r_1, x + r_2, x + r_3)$. For $\RePart(x) \ge 0$ and $\ImPart(x) > 0$, every $v_k(x) = x + r_k$ lies strictly in $\Qone$, so~\eqref{eq:h3-identity} yields $h_3(x+r_1, x+r_2, x+r_3) \ne 0$; by conjugation it does not vanish for $\RePart(x) \ge 0$, $\ImPart(x) < 0$, and on $[0, \infty)$ every term of $h_3$ is strictly positive. Hence $\widetilde{H}_2(f)$ is strictly Hurwitz.
+For $d = 2$ and $n = 3$, by scaling $\widetilde{H}_d(\alpha f) = \alpha^{d+1} \widetilde{H}_d(f)$ we may take $f(x) = \prod_{k=1}^3 (x + r_k)$ with $r_1, r_2, r_3 > 0$. Applying~\eqref{eq:biv-minimal-h} to $f(x+y) = \det\bigl(x I_3 + y I_3 + \operatorname{diag}(r_1, r_2, r_3)\bigr)$ gives $\widetilde{H}_2(f)(x) = -h_3(x + r_1, x + r_2, x + r_3)$. For $\RePart(x) \ge 0$ and $\ImPart(x) > 0$, every $v_k(x) = x + r_k$ lies strictly in $\Qone$, so~\eqref{eq:h3-identity} yields $h_3(x+r_1, x+r_2, x+r_3) \ne 0$; by conjugation it does not vanish for $\RePart(x) \ge 0$, $\ImPart(x) < 0$, and on $[0, \infty)$ every term of $h_3$ is strictly positive. Hence $\widetilde{H}_2(f)$ is strictly Hurwitz.
 
-For $d = 3$ and $n = 4$, let $f(x) = \prod_{k=1}^4 (x + r_k)$ with $r = (r_1, r_2, r_3, r_4) \in (0, \infty)^4$. Applying~\eqref{eq:biv-minimal-h} to $f(x+y) = \det\bigl(x I_4 + y I_4 + \operatorname{diag}(r_1, r_2, r_3, r_4)\bigr)$ gives
+For $d = 3$ and $n = 4$, take $f(x) = \prod_{k=1}^4 (x + r_k)$ with $r = (r_1, r_2, r_3, r_4) \in (0, \infty)^4$. Applying~\eqref{eq:biv-minimal-h} to $f(x+y) = \det\bigl(x I_4 + y I_4 + \operatorname{diag}(r_1, r_2, r_3, r_4)\bigr)$ gives
 \[
 \widetilde{H}_3(f)(x) = h_4(x + r_1, x + r_2, x + r_3, x + r_4)
-= \sum_{j=0}^4 \binom{7 - j}{4 - j} h_j(r)\, x^{4 - j}
+= \sum_{j=0}^4 \binom{7}{4 - j} h_j(r)\, x^{4 - j}
 = \widetilde{c}_0 x^4 + \widetilde{c}_1 x^3 + \widetilde{c}_2 x^2 + \widetilde{c}_3 x + \widetilde{c}_4,
 \]
 with exact positive coefficients
@@ -629,7 +629,12 @@ Dividing by $S_7(d)^4$ produces~\eqref{eq:binom-delta4}. (The third minor is $\D
 \[
 d^3 + 3d^2 - 31d - 96 = (d - 6)(d^2 + 9d + 23) + 42
 \]
-shows that the cubic factor is at least $42 > 0$ for every $d \ge 6$, while at $d = 5$ it equals $-51 < 0$ (giving $\Delta_4(T_5) > 0$; indeed $T_5$ is strictly Hurwitz). Hence $\Delta_4(T_d) < 0$ for every $d \ge 6$.
+shows that the cubic factor is at least $42 > 0$ for every $d \ge 6$, while at $d = 5$ it equals $-51 < 0$. Indeed, both boundary polynomials $T_4$ and $T_5$ are strictly Hurwitz: direct exact evaluation of their complete sequences of leading principal Hurwitz minors yields
+\begin{align*}
+\bigl(\Delta_1(T_4), \dots, \Delta_5(T_4)\bigr) &= (126,\, 6048,\, 90720,\, 435456,\, 435456) > 0, \\
+\bigl(\Delta_1(T_5), \dots, \Delta_6(T_5)\bigr) &= (462,\, 76230,\, 3186414,\, 37063026,\, 170724708,\, 170724708) > 0,
+\end{align*}
+so $T_4, T_5$ are strictly Hurwitz by Lemma~\ref{lem:hurwitz}(a), whereas $\Delta_4(T_d) < 0$ for every $d \ge 6$.
 
 As in Theorem~\ref{thm:Q8}(iii), for $f_\varepsilon(x) = (x+\varepsilon)^d(x+1) \in P_1^+$ the polynomial $(-1)^{\binom{d+1}{2}} \widetilde{H}_d(f_\varepsilon)(x)$ has degree $d + 1$ with constant positive leading coefficient $\kappa_d$ and remaining coefficients polynomial in $\varepsilon$. Continuity in $\varepsilon$ gives $\Delta_4 < 0$ for all sufficiently small $\varepsilon > 0$, refuting $\widetilde{H}_d(f_\varepsilon) \in \Hone$ by Lemma~\ref{lem:hurwitz}(b) at the sharp minimal degree $\widetilde{n}_{\min}(d) = d + 1$. Explicit strict $P_1^+$ witnesses with exact $\Delta_4 < 0$ include $(100x+1)^6(x+1)$ ($d = 6$) and $(50x+1)^7(x+1)$ ($d = 7$).
 \end{proof}
@@ -649,10 +654,10 @@ At $d = 4$, take $f(x) = (400x+1)^4(x+1)^5 \in P_1^+$ (degree $9$). Then $\widet
 All computational and formal artifacts accompanying this paper are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/fisk-2008-hankel-stability} with GitHub Actions continuous integration across four independent layers:
 
 \begin{enumerate}[label=(\alph*), leftmargin=2.2em]
-\item \textbf{Zero-float exact rational arithmetic (\texttt{verify/verify\_zero\_float.py}).} Enforces an automated Python AST self-audit \texttt{AST=(0, 0, 0)} (zero \texttt{float}/\texttt{complex} calls, zero floating-point literals, zero floating-point library imports). Every determinant and Hurwitz minor is computed via exact fraction-free Bareiss elimination over $\Z$ and $\Q$. Checks~1 through~6 verify both master identities for $d = 1, \dots, 7$, the closed forms~\eqref{eq:szego-delta4} and~\eqref{eq:binom-delta4} for $m, d \le 12$, every strict $P_1^+$ and $P_2^+$ Hurwitz-minor refutation, the cyclotomic margin $5 > (11/5)^2$, the $h_3$ identity, and the universal symbolic multivariate expansions~\eqref{eq:H3-c0-c3} through~\eqref{eq:quartic-H3-sos} and~\eqref{eq:Ht3-coeffs} through~\eqref{eq:Ht3-D3} over $\Q[r_1, r_2, r_3, r_4]$.
-\item \textbf{High-precision numerical root corroboration (\texttt{verify/hp\_check.py}).} Every mathematical refutation in this paper is already rigorously certified by an exact rational Hurwitz minor $\Delta_k < 0$ or an exact analytic proof. As independent numerical corroboration, \texttt{hp\_check.py} computes all distinct roots of the exact squarefree parts of all $12$ refutation witnesses and $5$ stable boundary controls at $60$-digit working precision in \texttt{mpmath}, confirming relative residuals $\le 4.8 \times 10^{-62}$ against both the squarefree part and the full exact polynomial (Table~\ref{tab:hp}).
+\item \textbf{Zero-float exact rational arithmetic (\texttt{verify/verify\_zero\_float.py}).} Enforces an automated Python AST self-audit \texttt{AST=(0, 0, 0)} (zero \texttt{float}/\texttt{complex} calls, zero floating-point literals, zero floating-point library imports). Every determinant and Hurwitz minor is computed via exact fraction-free Bareiss elimination over $\Z$ and $\Q$. Checks~1 through~6 verify both master identities for $d = 1, \dots, 7$, the closed forms~\eqref{eq:szego-delta4} ($m = 0, \dots, 12$) and~\eqref{eq:binom-delta4} ($d = 4, \dots, 12$), every strict $P_1^+$ and $P_2^+$ Hurwitz-minor refutation (digests of the four large integer certificates are recorded in Table~\ref{tab:digests}), the exact complete Hurwitz sequences of $T_4$ and $T_5$, the cyclotomic margin $5 > (11/5)^2$, the $h_3$ identity, and the universal symbolic multivariate expansions~\eqref{eq:H3-c0-c3} through~\eqref{eq:quartic-H3-sos} and~\eqref{eq:Ht3-coeffs} through~\eqref{eq:Ht3-D3} over $\Q[r_1, r_2, r_3, r_4]$.
+\item \textbf{High-precision numerical root corroboration (\texttt{verify/hp\_check.py}).} Every mathematical refutation in this paper is already rigorously certified by an exact rational Hurwitz minor $\Delta_k < 0$ or an exact analytic proof. As independent numerical corroboration, \texttt{hp\_check.py} computes all distinct roots of the exact squarefree parts of all $12$ refutation witnesses and $5$ stable boundary controls at $60$-digit working precision in \texttt{mpmath}, verifying that for every candidate root $z$ the relative residual $|P(z)|/\max\bigl(1, \sum_{j=0}^m |c_j|\,|z|^{m-j}\bigr)$ is at most $4.8 \times 10^{-62}$ against both the monic squarefree part and the full monic polynomial (Table~\ref{tab:hp}).
 \item \textbf{Adversarial test suite (\texttt{tests/test\_fisk\_hankel.py}).} Runs under \texttt{pytest -W error}, validating the AST gate, all zero-float checks, the 60-digit corroboration suite, and sharp negative controls ($\Delta_4(4!\,E_4) = +4608 > 0$, $\Delta_4(T_5) > 0$, $G_{0,2}$ stability vs.\ $G_{0,3}$ instability on matching factors, and $d = 1$ strict Hurwitz stability).
-\item \textbf{Pure-Init Lean~4.36.0 formalization (\texttt{lean/FiskHankel/Basic.lean}).} Formalizes $20$ discrete algebraic and sign core theorems using only Lean's standard \texttt{Init} library (no external dependencies, compiled with \texttt{-DwarningAsError=true}): the quadrant sign lemmas for $d = 1$ (Fisk Q8 and bivariate Q9 for all $s \ge 0$), the closed-form exponential $\Delta_3$ and $\Delta_4$ identities and universal $\Delta_4 < 0$ for all $m \ge 5$, the cleared-denominator truncated-binomial $\Delta_3$ and $\Delta_4$ identities and universal $\Delta_4 < 0$ for all $d \ge 6$, the universal $h_3$ quadrant identity~\eqref{eq:h3-identity} and strict positivity for arbitrary nonempty tuples in $\Qone$, the cyclotomic bound, the exact bivariate $(0,3)$ quartic $\Delta_3 < 0$, the cubic $H_2$ $\Delta_2 > 0$, and the quartic $H_3$ SOS positivity~\eqref{eq:quartic-H3-sos}. Every formalized theorem is audited via \texttt{AuditAxioms.lean}: zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and all axiom dependencies lie strictly inside $\{\texttt{propext}, \texttt{Quot.sound}\}$. Classical complex-analytic theorems used in the manuscript (Routh-Hurwitz, Helton-Vinnikov, Gauss-Lucas, and Hurwitz's theorem) are invoked mathematically rather than formalized in Lean.
+\item \textbf{Pure-Init Lean~4.36.0 formalization (\texttt{lean/FiskHankel/Basic.lean}).} Formalizes $20$ discrete algebraic and sign core theorems using only Lean's standard \texttt{Init} library (no external dependencies, compiled with \texttt{-DwarningAsError=true}), discharging polynomial identities via a self-contained constructive univariate/multivariate integer polynomial normalizer (\texttt{Poly1}/\texttt{MPoly}) proved sound by structural induction and checked by \texttt{decide}. The formalized suite covers the quadrant sign lemmas for $d = 1$ (Fisk Q8 and bivariate Q9 for all $s \ge 0$), the closed-form exponential $\Delta_3$ and $\Delta_4$ identities and universal $\Delta_4 < 0$ for all $m \ge 5$, the cleared-denominator truncated-binomial $\Delta_3$ and $\Delta_4$ identities and universal $\Delta_4 < 0$ for all $d \ge 6$, the universal $h_3$ quadrant identity~\eqref{eq:h3-identity} and strict positivity for arbitrary nonempty tuples in $\Qone$, the cyclotomic bound, the exact bivariate $(0,3)$ quartic $\Delta_3 < 0$, the cubic $H_2$ $\Delta_2 > 0$, and the quartic $H_3$ SOS positivity~\eqref{eq:quartic-H3-sos}. Every formalized theorem is audited via \texttt{AuditAxioms.lean}: zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, zero \texttt{Classical.choice}, and all axiom dependencies lie strictly inside $\{\texttt{propext}, \texttt{Quot.sound}\}$. Classical complex-analytic theorems used in the manuscript (Routh-Hurwitz, Helton-Vinnikov, Gauss-Lucas, and Hurwitz's theorem) and the symbolic quartic $\Delta_2, \Delta_3$ expansions~\eqref{eq:H3-D2}, \eqref{eq:H3-D3}, \eqref{eq:Ht3-D2}, \eqref{eq:Ht3-D3} (verified in exact Python Check~6d) are not formalized in Lean.
 \end{enumerate}
 
 \begin{table}[t]
@@ -689,16 +694,33 @@ Control & $T_5(x) = \sum_{k=0}^6 \binom{11}{k} x^k$ & 6 & 0 & $-0.02346149$ & St
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Digests of the four large exact integer Hurwitz-minor refutation certificates produced by fraction-free Bareiss elimination in \texttt{verify/verify\_zero\_float.py} (each integer is strictly negative).}
+\label{tab:digests}
+\footnotesize
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Certificate & Sign & Digits & Leading 12 digits & SHA-256 prefix \\
+\midrule
+$\Delta_7\bigl(H_3((50x+1)^3(x+1)^2)\bigr)$ & $-$ & $175$ & \texttt{737789041975} & \texttt{2fced72b3cf5a671} \\
+$\Delta_{14}\bigl(-H_2((1000x+1)^2(x+1)^5)\bigr)$ & $-$ & $304$ & \texttt{763960856886} & \texttt{eb8bc2e96ab4543f} \\
+$\Delta_{11}\bigl(-\widetilde{H}_5((50x+1)^5(x+1)^2)\bigr)$ & $-$ & $600$ & \texttt{979702284319} & \texttt{5a35354d00f3664a} \\
+$\Delta_{24}\bigl(\widetilde{H}_4((400x+1)^4(x+1)^5)\bigr)$ & $-$ & $1427$ & \texttt{309912453185} & \texttt{c6cb4b4ec75e10df} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Sharply Isolated Open Boundary Problems}
 
-Our results narrow what remains open across Fisk's Questions~8 and~9 (and the remark following Question~9) to four cleanly delimited boundary regimes:
+By Lemma~\ref{lem:deg-ext}, instability propagates upward in degree; conversely, closed-half-plane stability $\Hone$ propagates downward in degree (sending a root to $-\infty$ via $(\eta x + 1)$ as $\eta \to 0^+$ and applying Hurwitz's theorem). Consequently, for every operator and order $d$, the set of unstable degrees is an upper interval $\{n \ge n_{\min}\}$ (possibly empty). Our results narrow what remains open across Fisk's Questions~8 and~9 (and the remark following Question~9) to four cleanly delimited boundary regimes:
 
 \begin{problem}[Bivariate $G_{s,2}$ beyond minimal degree]\label{prob:biv-d2}
 By Theorem~\ref{thm:Q9-biv}(i) and~(iii), $G_{s,2}(f) \in \Hone$ holds at minimal degree $n = s + 3$ for all $s \ge 0$, and for general $n \ge s + 4$ it is equivalent to the non-vanishing of the three-column rectangular Schur polynomial $s_{(3)^{s+2}}(u_1, \dots, u_n)$ on $\Qfour^n$. Does $s_{(3)^{s+2}}$ vanish on $\Qfour^n$ for some $s \ge 0$ and $n \ge s + 4$?
 \end{problem}
 
 \begin{problem}[Normalized univariate $\widetilde{H}_2$ and $\widetilde{H}_3$ beyond minimal degree]\label{prob:norm-d2-d3}
-Theorem~\ref{thm:Q9-norm} proves minimal-degree stability for $\widetilde{H}_2$ ($n = 3$) and $\widetilde{H}_3$ ($n = 4$) and refutes $\widetilde{H}_d$ for every $d \ge 4$. Does $\widetilde{H}_2(P_1^+) \subseteq \Hone$ hold for all $n \ge 4$, and does $\widetilde{H}_3(P_1^+) \subseteq \Hone$ hold for all $n \ge 5$?
+Theorem~\ref{thm:Q9-norm} proves minimal-degree stability for $\widetilde{H}_2$ ($n = 3$) and $\widetilde{H}_3$ ($n = 4$) and refutes $\widetilde{H}_d$ for every $d \ge 4$. Does $\widetilde{H}_2(P_{1,\ge 2}^+) \subseteq \Hone$ hold for all $n \ge 4$, and does $\widetilde{H}_3(P_{1,\ge 3}^+) \subseteq \Hone$ hold for all $n \ge 5$?
 \end{problem}
 
 \begin{problem}[Exact minimal refutation degree $n_{\min}(2)$ for $H_2$]\label{prob:H2-nmin}
@@ -706,20 +728,15 @@ Theorem~\ref{thm:Q8} establishes $n_{\min}(d) = d + 1$ for all $d \ge 4$, $n_{\m
 \end{problem}
 
 \begin{problem}[Exact minimal refutation degrees $\widetilde{n}_{\min}(4)$ and $\widetilde{n}_{\min}(5)$ for $\widetilde{H}_4$ and $\widetilde{H}_5$]\label{prob:Ht-nmin}
-Theorem~\ref{thm:Q9-norm} establishes $\widetilde{n}_{\min}(d) = d + 1$ for all $d \ge 6$, while $\Delta_4(T_4) > 0$ and $\Delta_4(T_5) > 0$ leave the minimal refutation degrees constrained to $\widetilde{n}_{\min}(4) \in \{5, 6, 7, 8, 9\}$ and $\widetilde{n}_{\min}(5) \in \{6, 7\}$. Determine the exact values of $\widetilde{n}_{\min}(4)$ and $\widetilde{n}_{\min}(5)$.
+Theorem~\ref{thm:Q9-norm} establishes $\widetilde{n}_{\min}(d) = d + 1$ for all $d \ge 6$. For $d \in \{4, 5\}$, the trivial non-degeneracy lower bound $d + 1$ and the explicit witnesses of Theorem~\ref{thm:Q9-norm}(iii) constrain the minimal refutation degrees to $\widetilde{n}_{\min}(4) \in \{5, 6, 7, 8, 9\}$ and $\widetilde{n}_{\min}(5) \in \{6, 7\}$. Moreover, because $T_4$ and $T_5$ are strictly Hurwitz and strict Hurwitz stability is an open condition, the one-cluster family $(x+\varepsilon)^d(x+1)$ produces strictly Hurwitz $\widetilde{H}_d$ for all sufficiently small $\varepsilon > 0$ when $d \in \{4, 5\}$, so any refutation at minimal degree $d + 1$ (if one exists) requires a genuinely different root geometry. Determine the exact values of $\widetilde{n}_{\min}(4)$ and $\widetilde{n}_{\min}(5)$.
 \end{problem}
 
-\begin{thebibliography}{13}
+\begin{thebibliography}{12}
 
 \bibitem{BorceaBranden2008}
 J.~Borcea and P.~Br\"and\'en,
 \emph{Applications of stable polynomials to mixed determinants: Johnson's conjectures, unimodality, and symmetrized Fischer products},
 Duke Mathematical Journal \textbf{143} (2008), 205-223.
-
-\bibitem{BorceaBranden2009}
-J.~Borcea and P.~Br\"and\'en,
-\emph{The Lee-Yang and P\'olya-Schur programs. I. Linear operators preserving stability},
-Inventiones Mathematicae \textbf{177} (2009), 541-569.
 
 \bibitem{CravenCsordas1989}
 T.~Craven and G.~Csordas,
@@ -735,6 +752,11 @@ arXiv:0808.1850 (2008).
 F.~R.~Gantmacher,
 \emph{The Theory of Matrices}, Vol.~2,
 Chelsea Publishing Co., New York, 1959.
+
+\bibitem{HairerWanner1996}
+E.~Hairer and G.~Wanner,
+\emph{Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems}, 2nd ed.,
+Springer Series in Computational Mathematics, Vol.~14, Springer-Verlag, Berlin, 1996.
 
 \bibitem{HeltonVinnikov2007}
 J.~W.~Helton and V.~Vinnikov,
@@ -760,11 +782,6 @@ Oxford University Press, Oxford, 1995.
 M.~Marden,
 \emph{Geometry of Polynomials}, 2nd ed.,
 Mathematical Surveys, No.~3, American Mathematical Society, Providence, RI, 1966.
-
-\bibitem{SaffVarga1976}
-E.~B.~Saff and R.~S.~Varga,
-\emph{Zero-free parabolic regions for sequences of polynomials},
-SIAM Journal on Mathematical Analysis \textbf{7} (1976), 344-357.
 
 \bibitem{Stanley1999}
 R.~P.~Stanley,
